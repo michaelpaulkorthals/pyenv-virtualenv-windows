@@ -2684,7 +2684,7 @@ exclude src/pyenv-virtualenv-windows/docs/*.backup
 recursive-include src/pyenv-virtualenv-windows/bin/ * *.*
 exclude src/pyenv-virtualenv-windows/bin/lib/__pycache__/*.pyc
 exclude src/pyenv-virtualenv-windows/bin/lib/__pycache__/
-precursive-include src/pyenv-virtualenv-windows/libexec/ * *.*
+recursive-include src/pyenv-virtualenv-windows/libexec/ * *.*
 recursive-include src/pyenv-virtualenv-windows/patch/ * *.*
 recursive-include src/pyenv-virtualenv-windows/shims/ * *.*
 ~~~
@@ -2790,9 +2790,16 @@ exclude src/pyenv-virtualenv-windows/docs/*.backup
 recursive-include src/pyenv-virtualenv-windows/bin/ * *.*
 exclude src/pyenv-virtualenv-windows/bin/lib/__pycache__/*.pyc
 exclude src/pyenv-virtualenv-windows/bin/lib/__pycache__/
-precursive-include src/pyenv-virtualenv-windows/libexec/ * *.*
+recursive-include src/pyenv-virtualenv-windows/libexec/ * *.*
 recursive-include src/pyenv-virtualenv-windows/patch/ * *.*
 recursive-include src/pyenv-virtualenv-windows/shims/ * *.*
+~~~
+
+Check that both freshly built archives contain every launcher listed in the source directory. Replace '1.2.5' with the version you just built.
+~~~{.cmd}
+dir /b src\pyenv-virtualenv-windows\libexec\*.bat
+tar -tf dist/pyenv_virtualenv_windows-1.2.5.tar.gz | findstr /c:"/libexec/pyenv-"
+tar -tf dist/pyenv_virtualenv_windows-1.2.5-py3-none-any.whl | findstr /c:"/libexec/pyenv-"
 ~~~
 
 If everything is crystal-clear and not any deviation is visible in the console log, then step forward to the next unit. Otherwise, step back, correct and try again.
